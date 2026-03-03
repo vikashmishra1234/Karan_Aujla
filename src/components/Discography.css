@@ -1,0 +1,220 @@
+/* ═══════════════════  DISCOGRAPHY  ═══════════════════ */
+.disc-section {
+  background: #0d0d10;
+  position: relative;
+}
+
+.disc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  margin-bottom: 60px;
+}
+
+/* ── Card ── */
+.disc-card {
+  background: #111115;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  position: relative;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.disc-card.card-revealed { opacity: 1; transform: translateY(0); }
+
+.disc-card:hover {
+  transform: translateY(-12px);
+  border-color: rgba(212,175,55,0.3);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.7), 0 0 30px rgba(212,175,55,0.1);
+}
+
+/* badge */
+.disc-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+  background: var(--metallic-gold);
+  color: #050507;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 100px;
+  letter-spacing: 1px;
+}
+
+/* img */
+.disc-img-wrap {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.disc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+  filter: saturate(80%) contrast(105%);
+}
+
+.disc-card:hover .disc-img { transform: scale(1.08); filter: saturate(100%); }
+
+.disc-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5,5,7,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.disc-card:hover .disc-img-overlay { opacity: 1; }
+
+.disc-play {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--metallic-gold);
+  color: #050507;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transform: scale(0.7);
+  transition: transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.disc-card:hover .disc-play { transform: scale(1); }
+
+/* info */
+.disc-info { padding: 22px 20px; }
+
+.disc-type {
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--metallic-gold);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.disc-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.disc-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.disc-year {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: rgba(224,224,224,0.3);
+}
+
+.disc-highlight {
+  font-size: 0.8rem;
+  color: rgba(224,224,224,0.5);
+  line-height: 1.4;
+}
+
+/* ── Global track banner ── */
+.global-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 40px 50px;
+  background: linear-gradient(135deg, rgba(212,175,55,0.07) 0%, rgba(0,240,255,0.04) 100%);
+  border: 1px solid rgba(212,175,55,0.2);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.global-track::before {
+  content: '♪';
+  position: absolute;
+  right: 30px;
+  top: -10px;
+  font-size: 8rem;
+  color: rgba(212,175,55,0.04);
+  font-family: serif;
+  pointer-events: none;
+}
+
+.gt-tag {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.gt-title {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.gt-year {
+  color: rgba(255,255,255,0.3);
+  font-size: 1.4rem;
+}
+
+.gt-desc {
+  color: rgba(224,224,224,0.55);
+  font-size: 0.95rem;
+}
+
+/* audio wave */
+.gt-waves {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 50px;
+}
+
+.gt-bar {
+  width: 4px;
+  background: linear-gradient(to top, var(--metallic-gold), var(--neon-blue));
+  border-radius: 2px;
+  animation: waveAnim 1s ease-in-out infinite alternate;
+  opacity: 0.7;
+}
+
+@keyframes waveAnim {
+  from { transform: scaleY(0.3); }
+  to   { transform: scaleY(1); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .disc-grid { grid-template-columns: 1fr 1fr; }
+  .global-track { flex-direction: column; align-items: flex-start; padding: 30px; }
+  .gt-title { font-size: 1.6rem; }
+}
+@media (max-width: 480px) {
+  .disc-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,74 @@
+:root {
+  --obsidian: #050507;
+  --obsidian-light: #0e0e12;
+  --metallic-gold: #D4AF37;
+  --neon-blue: #00F0FF;
+  --chrome: #E0E0E0;
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(224,224,224,0.55);
+
+  --font-heading: 'Outfit', sans-serif;
+  --font-body:    'Inter', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,h2,h3,h4,h5,h6 {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+}
+
+a { text-decoration: none; color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+/* ── Shared layout ── */
+.section-container {
+  padding: 120px 5%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ── Shared text utilities ── */
+.text-gold { color: var(--metallic-gold); }
+.text-neon  { color: var(--neon-blue); text-shadow: 0 0 8px rgba(0,240,255,0.4); }
+.text-chrome { color: var(--chrome); }
+.text-secondary { color: var(--text-secondary); }
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--obsidian); }
+::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--metallic-gold); }
+
+/* ── Shared section label (used in About, Discography, TourDates) ── */
+.section-label-row { margin-bottom: 70px; }
+
+.section-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.section-heading {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -1px;
+}
